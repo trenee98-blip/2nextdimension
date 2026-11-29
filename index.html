@@ -180,18 +180,17 @@
     .fits { background: var(--bg); text-align: center; }
     .fwrap { max-width: 920px; margin: 0 auto; }
     .fits h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); max-width: 760px; margin-left: auto; margin-right: auto; }
-    .fgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 28px auto 0; text-align: right; }
-    .fit { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 1px solid var(--gold); padding: 18px 22px; font-size: 1.08rem; line-height: 1.6; }
-    .fit::before { content: '✦'; color: var(--gold); font-size: 1.1rem; line-height: 1.5; flex-shrink: 0; }
-    @media (max-width: 720px) { .fgrid { grid-template-columns: 1fr; } }
-    .subloops { max-width: 920px; margin: 14px auto 0; padding: clamp(24px, 4vw, 34px) clamp(10px, 2vw, 18px); background: var(--card); border: 1px solid var(--gold); }
-    .subloops h3 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); color: var(--berry); margin: 0 0 22px; }
-    .subloops ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
-    .subloops li { padding: 4px 14px; border-inline-start: 1px solid var(--line); }
-    .subloops li:first-child { border-inline-start: 0; }
-    .subloops strong { display: block; font-family: 'Noto Serif Hebrew', serif; color: var(--ink); font-size: 1.12rem; line-height: 1.35; margin-bottom: 6px; }
-    .subloops span { display: block; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
-    @media (max-width: 720px) { .subloops ul { grid-template-columns: repeat(2, 1fr); row-gap: 22px; } .subloops li { padding: 0 8px; } .subloops li:nth-child(odd) { border-inline-start: 0; } }
+    .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px auto 0; text-align: center; }
+    .fit { background: var(--card); border: 1px solid var(--gold); padding: 22px 20px 24px; }
+    .fit h3 { font-size: 1.4rem; color: var(--berry); line-height: 1.3; margin: 0 0 8px; }
+    .fit p { margin: 0; font-size: 1.06rem; line-height: 1.6; color: var(--ink); }
+    .fit.wide { grid-column: 1 / -1; }
+    .loopsin { list-style: none; margin: 20px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); }
+    .loopsin li { padding: 0 12px; border-inline-start: 1px solid var(--line); }
+    .loopsin li:first-child { border-inline-start: 0; }
+    .loopsin strong { display: block; font-family: 'Noto Serif Hebrew', serif; color: var(--ink); font-size: 1.08rem; line-height: 1.35; margin-bottom: 6px; }
+    .loopsin span { display: block; color: var(--ink-soft); font-size: .98rem; line-height: 1.55; }
+    @media (max-width: 720px) { .fgrid { grid-template-columns: 1fr; } .loopsin { grid-template-columns: repeat(2, 1fr); row-gap: 20px; } .loopsin li { padding: 0 6px; } .loopsin li:nth-child(odd) { border-inline-start: 0; } }
     .loopband { background: linear-gradient(rgba(20,15,10,.5), rgba(20,15,10,.5)), url('assets/loop-cosmos.jpg') center / cover no-repeat; background-color: var(--dark); text-align: center; }
     .loopnote { max-width: 900px; margin: 0 auto; }
     .loopnote p { color: #fff; font-size: clamp(1.25rem, 2.3vw, 1.5rem); line-height: 1.55; margin: 0 0 18px; }
@@ -364,21 +363,21 @@
         <span class="kicker">למי זה מתאים</span>
         <h2>כשמרגישים ש…</h2>
         <div class="fgrid">
-          <div class="fit">יש פער בין החיים כרגע לבין מה שהיית.ה רוצה — והוא מכביד</div>
-          <div class="fit">חוזרים אותם דפוסים, אמונות ותגובות, גם כשמחליטים שלא</div>
-          <div class="fit">קשה לקבל החלטה בהירה ונוכחת, וקשה לשהות עם חוסר הבהירות</div>
-          <div class="fit">יש געגוע לגרסה חופשית וברורה יותר של עצמך — ולא ברור איך להגיע אליה</div>
+          <div class="fit"><h3>פערים</h3><p>יש פערים בחיים בין מה שיש כרגע לבין מה שהיית.ה רוצה — וזה מכביד</p></div>
+          <div class="fit"><h3>חוסר בהירות</h3><p>קשה לקבל החלטה בהירה ונוכחת, וקשה לשהות עם חוסר הבהירות</p></div>
+          <div class="fit"><h3>תקיעות</h3><p>יודעים שיש אפשרות לגרסה חופשית וברורה יותר של עצמך — ולא ברור איך להגיע אליה</p></div>
+          <div class="fit wide" id="loops">
+            <h3>לופים</h3>
+            <p>חוזרים על אותם דפוסים, אמונות ותגובות, גם כשמחליטים שלא</p>
+            <ul class="loopsin">
+              <li><strong>התמכרות, דפוסים והרגלים</strong><span>לחזור שוב ושוב למה שלא עובד.</span></li>
+              <li><strong>לופ רגשי</strong><span>פחד, אשמה, בושה וכעס.</span></li>
+              <li><strong>לופ מחשבתי</strong><span>אמונות מגבילות וחשיבה אובססיבית.</span></li>
+              <li><strong>לופ תחושות</strong><span>הגוף מגיב ומכתיב את הפעולות.</span></li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="subloops" id="loops">
-      <h3>תקועים בתוך לופ?</h3>
-      <ul>
-        <li><strong>התמכרות, דפוסים והרגלים</strong><span>לחזור שוב ושוב למה שלא עובד.</span></li>
-        <li><strong>לופ רגשי</strong><span>פחד, אשמה, בושה וכעס.</span></li>
-        <li><strong>לופ מחשבתי</strong><span>אמונות מגבילות וחשיבה אובססיבית.</span></li>
-        <li><strong>לופ תחושות</strong><span>הגוף מגיב ומכתיב את הפעולות.</span></li>
-      </ul>
     </div>
   </div>
 </section>
