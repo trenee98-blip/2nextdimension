@@ -540,6 +540,11 @@
   var SB_URL = 'https://pruogkxvrvighbezokgu.supabase.co';
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBydW9na3h2cnZpZ2hiZXpva2d1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5ODU5NDIsImV4cCI6MjA5NjU2MTk0Mn0.0qd8iDxx2qaxI9vL6XZkczTZ9UtO8SkadtHXP7DtGCM';
   var sb = supabase.createClient(SB_URL, SB_KEY);
+  // local previews must not count in the statistics
+  if (/^(localhost|127\.0\.0\.1|\[::1\])?$/.test(location.hostname)) {
+    var _from = sb.from.bind(sb);
+    sb.from = function (t) { return t === 'page_views' ? { insert: function () { return Promise.resolve({ error: null }); } } : _from(t); };
+  }
 
   // ---- click tracking: which buttons people press (stored as cta_click; label in `source`) ----
   document.addEventListener('click', function (e) {
