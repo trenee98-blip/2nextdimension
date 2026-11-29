@@ -147,7 +147,8 @@
     .a-teal { --accent: var(--teal); }
     .a-gold { --accent: var(--gold); }
     .prosec .more { margin-top: 34px; }
-    .about-links { text-align: center; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .about-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+    @media (max-width: 720px) { .about-links { justify-content: center; } }
     .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
     .ocard { flex: 1 1 250px; max-width: 340px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .3s, box-shadow .3s; }
     .ocard:hover { transform: translateY(-6px); box-shadow: 0 22px 48px -20px rgba(44,38,32,0.32); }
@@ -228,12 +229,21 @@
     /* ============ ABOUT (stacked: heading, photo, bio) ============ */
     .about { background: var(--bg-3); text-align: center; }
     .about .kicker { justify-content: center; }
-    .about-photo { max-width: 380px; margin: 0 auto 44px; padding: 10px; border: 1px solid var(--gold); background: var(--card); }
+    .about-grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; max-width: 1000px; margin: 12px auto 0; }
+    .about-photo { padding: 10px; border: 1px solid var(--gold); background: var(--card); }
     .about-photo > img { width: 100%; display: block; }
-    .about-body { max-width: 680px; margin: 0 auto; text-align: right; }
-    .about .name { font-family: 'Noto Serif Hebrew', serif; font-size: clamp(2.2rem, 5.6vw, 3.4rem); font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; color: var(--berry); margin-bottom: 18px; text-align: center; }
+    .about-body { text-align: right; }
+    .story-toggle { display: none; margin-bottom: 18px; }
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .about-photo { width: 100%; max-width: 220px; margin: 0 auto; }
+      .about.clamp .story-rest { display: none; }
+      .about.clamp.open .story-rest { display: block; }
+      .about.clamp .story-toggle { display: flex; width: 100%; }
+    }
+    .about .name { font-family: 'Noto Serif Hebrew', serif; font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; color: var(--berry); margin-bottom: 14px; }
+    @media (max-width: 720px) { .about .name { text-align: center; } }
     .about p { color: var(--ink); margin-bottom: 18px; }
-    .about .link-more { margin-top: 6px; }
 
     /* ============ CONTACT ============ */
     .contact { background: var(--bg-2); text-align: center; }
@@ -408,6 +418,30 @@
   </div>
 </section>
 
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="wrap">
+    <span class="kicker">נעים להכיר</span>
+    <h2>החופש להיות אני</h2>
+    <div class="about-grid">
+    <div class="about-photo">
+      <img width="700" height="829" src="assets/n5-about.jpg" alt="ריני טוויל" loading="lazy" decoding="async" />
+    </div>
+    <div class="about-body">
+      <div class="name">ריני טוויל</div>
+      <p><span class="hl">בת 41, מתגוררת באזור ירושלים, אמא לחמישה.</span> אני לומדת, חוקרת ומעמיקה בעולם, באנשים ובדבר הזה שנקרא "החיים". בוחרת <span class="hl">לאתגר את עצמי</span> ולרדת עד <span class="hl">למצולות</span> — כדי להבין לעומק, ולחזור לספר: על המסע, ועל איך להיות בטוב ולחיות מתוך חופש ובחירה, עם פחות פחד, אשמה ובושה.</p>
+      <p>מתוך המסע שלי מהתמכרות אל גמילה, פגשתי מקרוב מה זה להיות <span class="hl">כלוא</span> בתוך חיים שמובילים אותך למקומות שלא רצית להיות בהם — ומה זה <span class="hl">למצוא את הדרך החוצה</span>.</p>
+      <div class="story-rest" id="storyRest">
+        <p>מתוך הכאב הזה גיליתי שהתמכרות <span class="hl">איננה חולשה</span> — היא <span class="hl">מנגנון הישרדות</span> של גוף שלא יודע איך להכיל כאב.</p>
+        <p>היום אני מתעוררת עם שחר בתחושת הודיה, חיה מתוך <span class="hl">הרבה יותר בחירה</span> — ומלווה אנשים שרוצים את <span class="hl">החופש לבחור</span> ולחיות בהנאה, בתחושת משמעות ושלווה. אני עוסקת ב־12 הצעדים, בסאטיה, בתקשורת מקרבת ובמדיטציה.</p>
+      </div>
+      <button type="button" class="btn ghost story-toggle" id="storyToggle" aria-expanded="false" aria-controls="storyRest" data-track="about_more">להמשך הסיפור</button>
+      <div class="about-links"><a href="about.html#guides" class="btn" data-track="about_guides">להכיר את מה שמנחה אותי <svg><use href="#i-arrow"/></svg></a><a href="#contact" class="btn ghost">לדבר איתי <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+    </div>
+  </div>
+</section>
+
 <!-- OFFERINGS -->
 <section class="offerings reveal" id="offerings">
   <div class="wrap">
@@ -506,25 +540,6 @@
         <svg class="ic-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>
         <svg class="ic-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
       </button>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about reveal" id="about">
-  <div class="wrap">
-    <span class="kicker">נעים להכיר</span>
-    <h2>החופש להיות אני</h2>
-    <div class="about-photo">
-      <img width="700" height="829" src="assets/n5-about.jpg" alt="ריני טוויל" loading="lazy" decoding="async" />
-    </div>
-    <div class="about-body">
-      <div class="name">ריני טוויל</div>
-      <p><span class="hl">בת 41, מתגוררת באזור ירושלים, אמא לחמישה.</span> אני לומדת, חוקרת ומעמיקה בעולם, באנשים ובדבר הזה שנקרא "החיים". בוחרת <span class="hl">לאתגר את עצמי</span> ולרדת עד <span class="hl">למצולות</span> — כדי להבין לעומק, ולחזור לספר: על המסע, ועל איך להיות בטוב ולחיות מתוך חופש ובחירה, עם פחות פחד, אשמה ובושה.</p>
-      <p>מתוך המסע שלי מהתמכרות אל גמילה, פגשתי מקרוב מה זה להיות <span class="hl">כלוא</span> בתוך חיים שמובילים אותך למקומות שלא רצית להיות בהם — ומה זה <span class="hl">למצוא את הדרך החוצה</span>.</p>
-      <p>מתוך הכאב הזה גיליתי שהתמכרות <span class="hl">איננה חולשה</span> — היא <span class="hl">מנגנון הישרדות</span> של גוף שלא יודע איך להכיל כאב.</p>
-      <p>היום אני מתעוררת עם שחר בתחושת הודיה, חיה מתוך <span class="hl">הרבה יותר בחירה</span> — ומלווה אנשים שרוצים את <span class="hl">החופש לבחור</span> ולחיות בהנאה, בתחושת משמעות ושלווה. אני עוסקת ב־12 הצעדים, בסאטיה, בתקשורת מקרבת ובמדיטציה.</p>
-      <div class="about-links"><a href="about.html#guides" class="btn" data-track="about_guides">להכיר את מה שמנחה אותי <svg><use href="#i-arrow"/></svg></a><a href="#contact" class="btn ghost">לדבר איתי <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -639,6 +654,16 @@
     if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) schedule();
   })();
 
+
+  var story = document.getElementById('about'), storyBtn = document.getElementById('storyToggle');
+  if (story && storyBtn) {
+    story.classList.add('clamp');
+    storyBtn.addEventListener('click', function () {
+      var open = story.classList.toggle('open');
+      storyBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      storyBtn.textContent = open ? 'להציג פחות' : 'להמשך הסיפור';
+    });
+  }
 
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
