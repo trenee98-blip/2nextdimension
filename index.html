@@ -165,20 +165,19 @@
     .ocard:hover .go { background: var(--gold-deep); border-color: var(--gold-deep); }
     .ocard .go.soon { background: transparent; color: var(--ink-soft); border: 2px dashed var(--ink-soft); box-shadow: none; }
     .ocard:hover .go.soon { background: transparent; border-color: var(--ink-soft); }
+    .orow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 940px; margin: 20px auto 0; }
+    .orow .ocard { max-width: none; }
+    .orow .ocard .go { margin-top: auto; }
+    @media (max-width: 760px) { .orow { grid-template-columns: 1fr; max-width: 420px; } }
     .ocard.primary { flex: none; max-width: 940px; margin: 0 auto 8px; flex-direction: row; border: 1px solid var(--gold); text-align: right; }
     .ocard.primary .thumb { flex: 0 0 38%; aspect-ratio: auto; min-height: 260px; }
     .ocard.primary .body { padding: clamp(26px, 4vw, 44px); justify-content: center; }
     .ocard.primary h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--berry); }
     .ocard.primary p { font-size: 1.1rem; flex: none; }
-    .ocard.rowcard { flex: none; max-width: 940px; margin: 0 auto; flex-direction: row; text-align: right; }
-    .ocard.rowcard .thumb { flex: 0 0 30%; aspect-ratio: auto; min-height: 190px; }
-    .ocard.rowcard .body { padding: clamp(22px, 3.4vw, 34px); justify-content: center; }
-    .ocard.rowcard p { flex: none; }
-    @media (max-width: 760px) { .ocard.rowcard { flex-direction: column; } .ocard.rowcard .thumb { flex: none; min-height: 0; aspect-ratio: 16 / 9; } }
-    .offerings .also { text-align: center; color: var(--ink-soft); margin: 34px 0 22px; font-weight: 600; }
     @media (max-width: 760px) { .ocard.primary { flex-direction: column; } .ocard.primary .thumb { flex: none; min-height: 0; aspect-ratio: 16 / 10; } }
     .fits { background: var(--bg); text-align: center; }
     .fwrap { max-width: 920px; margin: 0 auto; }
+    .fitall { font-family: 'Noto Serif Hebrew', serif; font-weight: 700; color: var(--berry); font-size: clamp(1.75rem, 4vw, 2.8rem); line-height: 1.4; max-width: 860px; margin: 0 auto clamp(40px, 6vw, 64px); padding: clamp(20px, 3vw, 30px) 12px; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); text-wrap: balance; }
     .fits h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); max-width: 760px; margin-left: auto; margin-right: auto; }
     .fgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 28px auto 0; text-align: center; }
     .fit { background: var(--card); border: 1px solid var(--gold); padding: 22px 20px 24px; }
@@ -459,17 +458,15 @@
         <span class="go">לתוכניות ולמחירים <svg><use href="#i-arrow"/></svg></span>
       </div>
     </a>
-    <p class="also">להתחיל בהיכרות</p>
-    <a href="meditation.html" class="ocard rowcard a-sage" data-track="card_meditation">
-      <div class="thumb"><img width="774" height="581" src="assets/h-card-meditation.jpg" alt="" loading="lazy" decoding="async" /></div>
-      <div class="body">
-        <h3>מדיטציה</h3>
-        <p>מדיטציה מונחת 5 ימים בזום, בחינם</p>
-        <span class="go">להצטרפות <svg><use href="#i-arrow"/></svg></span>
-      </div>
-    </a>
-    <p class="also">הרצאות וסדנאות</p>
-    <div class="cards">
+    <div class="orow">
+      <a href="meditation.html" class="ocard a-sage" data-track="card_meditation">
+        <div class="thumb"><img width="774" height="581" src="assets/h-card-meditation.jpg" alt="" loading="lazy" decoding="async" /></div>
+        <div class="body">
+          <h3>מדיטציה</h3>
+          <p>מדיטציה מונחת 5 ימים בזום, בחינם</p>
+          <span class="go">להצטרפות <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
       <a href="lectures.html" class="ocard a-teal" data-track="card_lectures">
         <div class="thumb"><img width="800" height="534" src="assets/h-card-lectures.jpg" alt="" loading="lazy" decoding="async" /></div>
         <div class="body">
