@@ -198,10 +198,19 @@
 
         
     /* ---- cleaner, imagery-led layout ---- */
-    .cband { position: relative; overflow: hidden; background: var(--dark) url('assets/med-beach.jpg') center 62% / cover; text-align: center; padding: clamp(90px, 13vw, 170px) 24px; }
-    .cband::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,14,.55), rgba(20,16,14,.42) 50%, rgba(20,16,14,.6)); }
-    .cband-in { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
-    .cband h2 { color: #f4ecda; text-shadow: 0 2px 20px rgba(0,0,0,.5); margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); }
+    .cband { position: relative; overflow: hidden; background: var(--dark); padding: 0; }
+    .cband-pic { height: clamp(460px, 56vw, 720px); background: url('assets/med-hero.jpg') center 42% / cover; }
+    .cband::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(270deg, rgba(20,16,14,.74), rgba(20,16,14,.4) 32%, transparent 52%); }
+    .cband-in { position: absolute; z-index: 2; right: 4%; top: 50%; transform: translateY(-50%); width: 33%; text-align: right; }
+    .cband h2 { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.65); margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1.45; }
+    .cband h2 span { display: block; }
+    .cband h2 .lead-in { font-size: .66em; line-height: 1.5; color: #f4ecda; margin-bottom: 12px; text-wrap: balance; }
+    @media (max-width: 820px) {
+      .cband::before { display: none; }
+      .cband-pic { height: auto; aspect-ratio: 4 / 3; background-position: center; }
+      .cband-in { position: static; transform: none; width: auto; text-align: center; padding: 44px 22px 48px; }
+      .cband { display: flex; flex-direction: column-reverse; }
+    }
 
 
     .ctrain { background: var(--bg); padding: clamp(48px, 7vw, 84px) 0; text-align: center; }
@@ -348,7 +357,6 @@
       <div>
         <span class="kicker">מה קורה בתהליך</span>
         <h2>להשתחרר ממה שמגביל אותי</h2>
-        <p class="lead">בליווי אנחנו מתבוננים על החיים כפי שהם היום ועל הפערים.</p>
       </div>
     </div>
     <div class="cside">
@@ -363,8 +371,9 @@
 </section>
 
 <section class="cband reveal">
+  <div class="cband-pic" role="img" aria-label="ריני יושבת מול הים, וסירה על המים"></div>
   <div class="cband-in">
-    <h2>לאט לאט נוצרים בהירות וחיבור</h2>
+    <h2><span class="lead-in">בליווי אנחנו מתבוננים על החיים:</span><span>חוקרים את העבר,</span><span>נוכחים בהווה,</span><span>חולמים את העתיד</span></h2>
   </div>
 </section>
 
